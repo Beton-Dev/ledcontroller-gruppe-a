@@ -26,11 +26,11 @@ public class ApiServiceImpl implements ApiService {
     public JSONObject getLights() throws IOException
     {
         // Connect to the server
-        URL url = new URL("https://balanced-civet-91.hasura.app/api/rest/getLights");
+        URL url = new URL("https://campus02-led-server.vercel.app/api/rest/getLights");
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         // and send a GET request
         connection.setRequestMethod("GET");
-        connection.setRequestProperty("X-Hasura-Group-ID", "Todo");
+        connection.setRequestProperty("X-LED-Group-Key", "Todo");
         // Read the response code
         int responseCode = connection.getResponseCode();
         if(responseCode != HttpURLConnection.HTTP_OK) {
