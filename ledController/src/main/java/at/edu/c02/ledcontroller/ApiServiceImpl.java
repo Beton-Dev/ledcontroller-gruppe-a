@@ -8,8 +8,6 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
 
 /**
@@ -19,7 +17,6 @@ import java.nio.charset.StandardCharsets;
  */
 public class ApiServiceImpl implements ApiService {
     private static final String BASE_URL = "https://campus02-led-server.vercel.app/api/rest/";
-    private static final String GROUP_KEY_ENV = "LED_GROUP_KEY";
 
     /**
      * This method calls the `GET /getLights` endpoint and returns the response.
@@ -56,8 +53,9 @@ public class ApiServiceImpl implements ApiService {
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         // and send the request with the given method
         connection.setRequestMethod(method);
-        connection.setRequestProperty("X-LED-Group-Key", groupKey());
         if (body != null) {
+            // Write access: authenticate with the group key
+            connection.setRequestProperty("X-LED-Group-Key", GroupKey.read());
             // Send the request body as JSON
             connection.setRequestProperty("Content-Type", "application/json");
             connection.setDoOutput(true);
@@ -86,42 +84,5 @@ public class ApiServiceImpl implements ApiService {
             // Convert response into a json object
             return new JSONObject(sb.toString());
         }
-    }
-
-    private static String groupKey()
-    {
-        String key = System.getenv(GROUP_KEY_ENV);
-        if (key == null || key.isBlank()) {
-            key = readKeyFromEnvFile();
-        }
-        if (key == null || key.isBlank()) {
-            throw new IllegalStateException(GROUP_KEY_ENV + " is not set (environment variable or .env file)");
-        }
-        return key;
-    }
-
-    /**
-     * Looks for a `.env` file in the working directory and its parent directories.
-     */
-    private static String readKeyFromEnvFile()
-    {
-        Path dir = Path.of("").toAbsolutePath();
-        while (dir != null) {
-            Path envFile = dir.resolve(".env");
-            if (Files.isRegularFile(envFile)) {
-                try {
-                    for (String line : Files.readAllLines(envFile)) {
-                        String entry = line.trim().replaceFirst("^export\\s+", "");
-                        if (entry.startsWith(GROUP_KEY_ENV + "=")) {
-                            return entry.substring(GROUP_KEY_ENV.length() + 1).replaceAll("^\"|\"$", "");
-                        }
-                    }
-                } catch (IOException e) {
-                    return null;
-                }
-            }
-            dir = dir.getParent();
-        }
-        return null;
     }
 }

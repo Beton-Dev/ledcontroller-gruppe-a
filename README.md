@@ -13,11 +13,8 @@ LedController is a software component for controlling LEDs (switching them on/of
 
 1. Open the repository in IntelliJ, right-click `ledController/pom.xml` and choose **Add as Maven Project**.
 2. Use Java 21 or newer as project SDK (File > Project Structure > Project).
-3. Create a file `.env` in the repository root with the group key (ask the team for the key):
-   ```
-   LED_GROUP_KEY=<group key>
-   ```
-   The file is git-ignored, never commit the key. Instead of the file, the environment variable `LED_GROUP_KEY` can be set.
+3. Create a file `secret.txt` next to this README.md that contains only the group key in a single line (ask the team for the key).
+   The file is git-ignored, never commit the key. The client sends the key in the header `X-LED-Group-Key` on write requests.
 4. Run `Main`. Unit tests: `mvn test`, end-to-end test against the real server: `mvn test -De2e=true`.
 
 ## Documentation
