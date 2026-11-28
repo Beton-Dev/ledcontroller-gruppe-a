@@ -120,3 +120,27 @@ Was lief nicht so gut
 - 3.3 bis zum Merge von 3.2 blockiert, Status von 3.2 fälschlich als gemergt gemeldet
 - .env aus der .gitignore entfernt, lokaler Key wäre mit git add . im öffentlichen Fork gelandet
 - Ältere Main-Commands (1.3, 2.4, 2.5) weiterhin ohne Tests, Docs hinkten hinterher
+## 4. Sprint
+### Planning
+- 3 Issues erstellt, in den Gruppen abgeschätzt, die Issues zum Milestone 4 verlinkt
+- Issue 1 (Uhrzeit) und Issue 2 (Löschen) können parallel umgesetzt werden, Issue 3 hängt von 1 und 2 ab
+### Implementation
+#### Tasks Story 4.1
+- [ ] .
+- [ ] .
+- [ ] PR erstellen, Review durch anderes Paar
+#### Tasks Story 4.2
+- [ ] .
+- [ ] .
+- [ ] PR erstellen, Review durch anderes Paar
+#### Tasks Story 4.3
+- [ ] .
+- [ ] .
+- [ ] PR erstellen, Review durch anderes Paar
+### Dailys
+#### 1. Daily
+
+#### 2. Daily
+
+### Retro
+
