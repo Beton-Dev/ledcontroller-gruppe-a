@@ -78,7 +78,9 @@ Was lief nicht so gut
     
 ## 2. Sprint
 ### Planning
-    
+  5 Issues erstellt, in den Gruppen abgeschätzt, die Issues zum Milestone 2 verlinkt
+  Issue 1 muss als erstes erledigt werden, alle anderen Issues hängen davon ab, Issue 3 hängt von 1 und 2 ab
+
 ### Implementation
 
 ### Dailys
