@@ -149,4 +149,14 @@ Was lief nicht so gut
 - 4.3 (Dominik, Martin & Paul): clock- und delete-Command, wartet auf Merge von 4.1 und 4.2
 - Abhängigkeiten: keine
 ### Retro
-
+Was lief gut
+- Test-First durchgehend, Uhrzeit als Parameter macht Tests deterministisch
+- 4.1/4.2 parallel, 4.3 direkt darauf aufgebaut, clock live geprüft (5s-Takt stimmt)
+- Uhr rechnet mit der aktuellen LED-Anzahl, auch bei Änderungen zwischen zwei Updates
+- Code-Review über alle Epics, Absturz bei 0 LEDs gefunden und test-first behoben
+ 
+Was lief nicht so gut
+- Key mehrfach ungültig bzw. fremde Keys in secret.txt, Live-Tests blockiert, bis "geheimer" Key herausgefunden wurde
+- delete ist endgültig, ohne Rückfrage im Command, die API hat keine Route zum Wiederherstellen
+- E2E-Test hart auf LED 1, 5s-Intervall von clock ohne Unit-Test
+- Exception bei clock command wenn keine LEDs vorhanden sind
