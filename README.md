@@ -6,4 +6,3 @@ LedController is a software component for controlling LEDs (switching them on/of
  
 - Provide a clean, well-structured and testable LED controller
 - Practice collaborative development with Git (branches, pull requests, code review)
-- Use CI to automatically build and test every change
