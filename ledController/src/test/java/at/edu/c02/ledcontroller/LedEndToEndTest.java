@@ -6,6 +6,8 @@ import org.junit.Test;
 import java.io.IOException;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeTrue;
 
 /**
@@ -25,5 +27,22 @@ public class LedEndToEndTest {
         assertEquals(OWN_LED_ID, light.getInt("id"));
         assertEquals("#f00", light.getString("color"));
         assertEquals(true, light.getBoolean("on"));
+    }
+
+    @Test
+    public void turnOffAllLedsTurnsOffEveryLedOfOwnGroup() throws IOException {
+        assumeTrue(Boolean.getBoolean("e2e"));
+        assumeTrue(System.getenv("LED_GROUP_KEY") != null);
+        ApiService apiService = new ApiServiceImpl();
+        LedController ledController = new LedControllerImpl(apiService);
+        apiService.setLight(OWN_LED_ID, "#0f0", true);
+
+        ledController.turnOffAllLeds();
+
+        JSONObject[] groupLeds = ledController.getGroupLeds();
+        assertTrue(groupLeds.length > 0);
+        for (JSONObject led : groupLeds) {
+            assertFalse("LED " + led.getInt("id") + " is still on", led.getBoolean("on"));
+        }
     }
 }

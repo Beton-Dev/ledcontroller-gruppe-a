@@ -10,4 +10,6 @@ public interface LedController {
     JSONObject[] getGroupLeds() throws IOException;
 
     JSONObject getLight(int id) throws IOException;
+
+    void turnOffAllLeds() throws IOException;
 }
