@@ -77,6 +77,17 @@ public class LedControllerTest {
     }
 
     @Test
+    public void setLedSetsColorAndTurnsLedOn() throws IOException {
+        ApiService apiService = mock(ApiService.class);
+        LedController ledController = new LedControllerImpl(apiService);
+
+        ledController.setLed(3, "#f00");
+
+        verify(apiService).setLight(3, "#f00", true);
+        verifyNoMoreInteractions(apiService);
+    }
+
+    @Test
     public void turnOffAllLedsTurnsOffEveryLedOfOwnGroup() throws IOException {
         ApiService apiService = mock(ApiService.class);
         when(apiService.getLights()).thenReturn(new JSONObject(LIGHTS_RESPONSE));

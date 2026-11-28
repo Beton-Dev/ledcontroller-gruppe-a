@@ -21,6 +21,7 @@ public class Main {
             System.out.println("Enter 'demo' to send a demo request");
             System.out.println("Enter 'groupstatus' to show the status of all group LEDs");
             System.out.println("Enter 'status' to show the status of a single LED");
+            System.out.println("Enter 'setled' to set a LED to a color and turn it on");
             System.out.println("Enter 'exit' to exit the program");
             input = reader.readLine();
             if(input.equalsIgnoreCase("demo"))
@@ -38,6 +39,21 @@ public class Main {
                 System.out.println("Please specify LED ID:");
                 try {
                     printStatus(ledController.getLight(Integer.parseInt(reader.readLine().trim())));
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid LED ID, please enter a number.");
+                } catch (IOException e) {
+                    System.out.println(e.getMessage());
+                }
+            }
+            else if(input.equalsIgnoreCase("setled"))
+            {
+                try {
+                    System.out.println("Please specify LED ID:");
+                    int id = Integer.parseInt(reader.readLine().trim());
+                    System.out.println("Please specify color:");
+                    String color = reader.readLine().trim();
+                    ledController.setLed(id, color);
+                    printStatus(ledController.getLight(id));
                 } catch (NumberFormatException e) {
                     System.out.println("Invalid LED ID, please enter a number.");
                 } catch (IOException e) {

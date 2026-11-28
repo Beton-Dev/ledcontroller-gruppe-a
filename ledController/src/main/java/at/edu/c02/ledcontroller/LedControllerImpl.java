@@ -57,6 +57,12 @@ public class LedControllerImpl implements LedController {
         return apiService.getLight(id).getJSONArray("lights").getJSONObject(0);
     }
 
+    @Override
+    public void setLed(int id, String color) throws IOException
+    {
+        apiService.setLight(id, color, true);
+    }
+
     /**
      * Turns off all LEDs of our group. The group LEDs are determined via the API, the color is kept.
      */
