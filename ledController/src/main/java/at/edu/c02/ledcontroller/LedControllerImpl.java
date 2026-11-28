@@ -56,4 +56,10 @@ public class LedControllerImpl implements LedController {
     {
         return apiService.getLight(id).getJSONArray("lights").getJSONObject(0);
     }
+
+    @Override
+    public void setLed(int id, String color) throws IOException
+    {
+        apiService.setLight(id, color, true);
+    }
 }

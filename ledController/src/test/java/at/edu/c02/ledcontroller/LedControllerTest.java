@@ -75,4 +75,15 @@ public class LedControllerTest {
         assertEquals("#fff", light.getString("color"));
         assertEquals(true, light.getBoolean("on"));
     }
+
+    @Test
+    public void setLedSetsColorAndTurnsLedOn() throws IOException {
+        ApiService apiService = mock(ApiService.class);
+        LedController ledController = new LedControllerImpl(apiService);
+
+        ledController.setLed(3, "#f00");
+
+        verify(apiService).setLight(3, "#f00", true);
+        verifyNoMoreInteractions(apiService);
+    }
 }
