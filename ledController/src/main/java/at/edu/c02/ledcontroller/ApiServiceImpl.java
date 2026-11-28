@@ -5,8 +5,10 @@ import org.json.JSONObject;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 
 /**
  * This class should handle all HTTP communication with the server.
@@ -15,7 +17,7 @@ import java.net.URL;
  */
 public class ApiServiceImpl implements ApiService {
     private static final String BASE_URL = "https://campus02-led-server.vercel.app/api/rest/";
-    private static final String GROUP_KEY = "Todo";
+    private static final String GROUP_KEY_ENV = "LED_GROUP_KEY";
 
     /**
      * This method calls the `GET /getLights` endpoint and returns the response.
@@ -26,23 +28,41 @@ public class ApiServiceImpl implements ApiService {
     @Override
     public JSONObject getLights() throws IOException
     {
-        return get("getLights");
+        return request("GET", "getLights", null);
     }
 
     @Override
     public JSONObject getLight(int id) throws IOException
     {
-        return get("lights/" + id);
+        return request("GET", "lights/" + id, null);
     }
 
-    private JSONObject get(String endpoint) throws IOException
+    @Override
+    public JSONObject setLight(int id, String color, boolean state) throws IOException
+    {
+        JSONObject body = new JSONObject();
+        body.put("id", id);
+        body.put("color", color);
+        body.put("state", state);
+        return request("PUT", "setLight", body);
+    }
+
+    private JSONObject request(String method, String endpoint, JSONObject body) throws IOException
     {
         // Connect to the server
         URL url = new URL(BASE_URL + endpoint);
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-        // and send a GET request
-        connection.setRequestMethod("GET");
-        connection.setRequestProperty("X-LED-Group-Key", GROUP_KEY);
+        // and send the request with the given method
+        connection.setRequestMethod(method);
+        connection.setRequestProperty("X-LED-Group-Key", groupKey());
+        if (body != null) {
+            // Send the request body as JSON
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setDoOutput(true);
+            try (OutputStream os = connection.getOutputStream()) {
+                os.write(body.toString().getBytes(StandardCharsets.UTF_8));
+            }
+        }
         // Read the response code
         int responseCode = connection.getResponseCode();
         if(responseCode != HttpURLConnection.HTTP_OK) {
@@ -64,5 +84,14 @@ public class ApiServiceImpl implements ApiService {
             // Convert response into a json object
             return new JSONObject(sb.toString());
         }
+    }
+
+    private static String groupKey()
+    {
+        String key = System.getenv(GROUP_KEY_ENV);
+        if (key == null || key.isBlank()) {
+            throw new IllegalStateException("Environment variable " + GROUP_KEY_ENV + " is not set");
+        }
+        return key;
     }
 }
