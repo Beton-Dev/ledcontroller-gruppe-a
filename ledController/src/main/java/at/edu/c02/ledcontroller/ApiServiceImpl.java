@@ -8,6 +8,8 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
 
 /**
@@ -90,8 +92,36 @@ public class ApiServiceImpl implements ApiService {
     {
         String key = System.getenv(GROUP_KEY_ENV);
         if (key == null || key.isBlank()) {
-            throw new IllegalStateException("Environment variable " + GROUP_KEY_ENV + " is not set");
+            key = readKeyFromEnvFile();
+        }
+        if (key == null || key.isBlank()) {
+            throw new IllegalStateException(GROUP_KEY_ENV + " is not set (environment variable or .env file)");
         }
         return key;
+    }
+
+    /**
+     * Looks for a `.env` file in the working directory and its parent directories.
+     */
+    private static String readKeyFromEnvFile()
+    {
+        Path dir = Path.of("").toAbsolutePath();
+        while (dir != null) {
+            Path envFile = dir.resolve(".env");
+            if (Files.isRegularFile(envFile)) {
+                try {
+                    for (String line : Files.readAllLines(envFile)) {
+                        String entry = line.trim().replaceFirst("^export\\s+", "");
+                        if (entry.startsWith(GROUP_KEY_ENV + "=")) {
+                            return entry.substring(GROUP_KEY_ENV.length() + 1).replaceAll("^\"|\"$", "");
+                        }
+                    }
+                } catch (IOException e) {
+                    return null;
+                }
+            }
+            dir = dir.getParent();
+        }
+        return null;
     }
 }
