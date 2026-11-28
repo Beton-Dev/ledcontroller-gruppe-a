@@ -91,16 +91,16 @@ Was lief nicht so gut
 - [x] Tests mit gemocktem ApiService, End-to-End-Test für turnOffAllLeds, ManualTurnOnAllLedsTest (schaltet alle Gruppen-LEDs ein und wieder aus)
 - [x] PR erstellen, Review durch anderes Paar
 #### Tasks Story 2.3
-- [ ] ...
-- [ ] ...
-- [ ] PR erstellen, Review durch anderes Paar
+- [x] LedController um spinningLed(color, turns) erweitert, Wartezeit (Thread.sleep) in pause() gekapselt, damit Tests nicht warten
+- [x] Tests mit gemocktem ApiService, End-to-End-Test für das Lauflicht
+- [x] PR erstellen, Review durch anderes Paar
 #### Tasks Story 2.4
-- [ ] ...
-- [ ] ...
-- [ ] PR erstellen, Review durch anderes Paar
+- [x] Main um den Befehl spinningled erweitert
+- [x] Ungültige Rundenzahl, Serverfehler und Unterbrechung beenden das Programm nicht
+- [x] PR erstellen, Review durch anderes Paar
 #### Tasks Story 2.5
-- [ ] ...
-- [ ] ...
+- [x] LedController um setLed(id, color) erweitern, setzt die Farbe und schaltet die LED automatisch ein 
+- [x] Main um setled erweitern, fragt LED-ID und Farbe ab und zeigt danach den Status der LED
 - [x] PR erstellen, Review durch anderes Paar
 
 ### Dailys
@@ -130,8 +130,53 @@ Abhängigkeiten
 - Tests gegen den echten Server brauchen den .env-Fix in main (sonst Key als Umgebungsvariable setzen)
 - 2.4 (spinningled) braucht 2.3
 #### 2. Daily
+Story 2.1 - (Dominik, Martin & Paul)
+- Erledigt: setLight(id, color, state) reviewt und gemergt, .env-Fix für den Group-Key gemergt
+- Blocker: keine
+ 
+Story 2.2 - (Sebastian & Marco)
+- Erledigt: turnOffAllLeds() mit Mock-Tests und End-to-End-Test, live getestet (LED 1-8), PR offen
+- Heute: Review durch anderes Paar, mergen
+- Blocker: keine
+ 
+Story 2.3 - (Sebastian & Marco)
+- Erledigt:
+	- Test mit gemocktem ApiService (rot), dann spinningLed(color, turns) implementiert, grün
+	- Wartezeit in pause() gekapselt, Tests warten nicht wirklich
+	- End-to-End-Test, Lauflicht live am Beamer getestet (grün über LED 1-8, danach alle aus)
+- Verzögerung: durch Abnahmegespräch aufgehalten, dadurch später fertig als geplant
+- Heute: PR öffnen, nach Merge von 2.2 auf main rebasen
+- Blocker: keine
+- Problem gestern: .env enthielt kurzzeitig den Key von Gruppe G, dadurch 403 bei allen Gruppen-LEDs, wieder behoben
+ 
+Story 2.4 - (Dominik, Martin & Paul)
+- Verspätet: wartet auf spinningLed() aus 2.3
+- Heute: nach Merge von 2.3 spinningled-Command in Main umsetzen (Farbe und Anzahl Umdrehungen abfragen)
+- Blocker: 2.3 noch nicht gemergt
+ 
+Story 2.5 - (Dominik, Martin & Paul)
+- Erledigt: setled-Command in Main (LED-ID und Farbe abfragen, LED einschalten, Ausgabe: LED color set!), reviewt und gemergt
+- Blocker: keine
+ 
+Abhängigkeiten
+- Merge-Reihenfolge: 2.2 → 2.3 → 2.4
+- 2.4 ist der kritische Pfad, 2.2 und 2.3 heute zügig reviewen und mergen
 ### Retro
-    
+Was lief gut
+- Story 2.1, 2.2, 2.3, 2.4 und 2.5 umgesetzt und nach Review gemergt
+- Gemeinsame request()-Methode in ApiServiceImpl: setLight war nur eine Zeile, keine Duplikation
+- Group-Key kommt aus der .env und steht nicht im öffentlichen Repo
+- Unit-Tests weiterhin mit gemocktem ApiService, echte API-Calls nur im End-to-End-Test
+- Spätere Stories (2.2, 2.5) konnten direkt auf setLight aus 2.1 aufbauen
+- Reviews durch das jeweils andere Paar kamen schnell
+ 
+Was lief nicht so gut
+- Zusätzlicher Fix nötig: Main ließ sich in IntelliJ nicht starten (Maven-Projekt nicht eingebunden, Key nur als Umgebungsvariable)
+- Endpoint zum Setzen einer LED stand nicht in der Angabe und musste angenommen werden
+- End-to-End-Test lief anfangs nur mit Schalter (-De2e=true), dadurch wurde er in IntelliJ übersprungen
+- Story 2.2 und 2.5 haben dieselben Dateien erweitert, dadurch ein Merge-Konflikt
+- Lokales Setup weiterhin uneinheitlich, erst durch den Setup-Abschnitt im README geklärt
+- Verzögerung von 2.3 durch Abnahmegespräch von Sebastian
 ## 3. Sprint
 ### Planning
     
