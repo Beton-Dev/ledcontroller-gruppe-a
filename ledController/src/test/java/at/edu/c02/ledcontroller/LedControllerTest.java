@@ -86,4 +86,30 @@ public class LedControllerTest {
         verify(apiService).setLight(3, "#f00", true);
         verifyNoMoreInteractions(apiService);
     }
+
+    @Test
+    public void turnOffAllLedsTurnsOffEveryLedOfOwnGroup() throws IOException {
+        ApiService apiService = mock(ApiService.class);
+        when(apiService.getLights()).thenReturn(new JSONObject(LIGHTS_RESPONSE));
+        LedController ledController = new LedControllerImpl(apiService);
+
+        ledController.turnOffAllLeds();
+
+        verify(apiService).getLights();
+        verify(apiService).setLight(1, "#000", false);
+        verify(apiService).setLight(3, "#fff", false);
+        verifyNoMoreInteractions(apiService);
+    }
+
+    @Test
+    public void turnOffAllLedsDoesNothingWhenGroupHasNoLeds() throws IOException {
+        ApiService apiService = mock(ApiService.class);
+        when(apiService.getLights()).thenReturn(new JSONObject("{\"lights\": []}"));
+        LedController ledController = new LedControllerImpl(apiService);
+
+        ledController.turnOffAllLeds();
+
+        verify(apiService).getLights();
+        verifyNoMoreInteractions(apiService);
+    }
 }

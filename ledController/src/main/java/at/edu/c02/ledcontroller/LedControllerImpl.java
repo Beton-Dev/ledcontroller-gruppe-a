@@ -62,4 +62,15 @@ public class LedControllerImpl implements LedController {
     {
         apiService.setLight(id, color, true);
     }
+
+    /**
+     * Turns off all LEDs of our group. The group LEDs are determined via the API, the color is kept.
+     */
+    @Override
+    public void turnOffAllLeds() throws IOException
+    {
+        for (JSONObject led : getGroupLeds()) {
+            apiService.setLight(led.getInt("id"), led.getString("color"), false);
+        }
+    }
 }
