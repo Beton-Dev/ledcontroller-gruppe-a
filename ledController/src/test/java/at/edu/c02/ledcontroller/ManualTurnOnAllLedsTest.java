@@ -10,7 +10,7 @@ import static org.junit.Assume.assumeTrue;
 /**
  * Manual check against the real LED server.
  * Turns on all group LEDs (white), waits 5 seconds, then turns them off again with turnOffAllLeds().
- * Only runs with `mvn test -Dmanual=true -Dtest=ManualTurnOnAllLedsTest` and LED_GROUP_KEY set.
+ * Only runs with `mvn test -Dmanual=true -Dtest=ManualTurnOnAllLedsTest` and secret.txt present.
  */
 public class ManualTurnOnAllLedsTest {
     private static final String COLOR = "#fff";
@@ -18,7 +18,7 @@ public class ManualTurnOnAllLedsTest {
     @Test
     public void turnOnAllGroupLedsThenTurnOff() throws IOException, InterruptedException {
         assumeTrue(Boolean.getBoolean("manual"));
-        assumeTrue(System.getenv("LED_GROUP_KEY") != null);
+        assumeTrue(GroupKey.isAvailable());
         ApiService apiService = new ApiServiceImpl();
         LedController ledController = new LedControllerImpl(apiService);
 

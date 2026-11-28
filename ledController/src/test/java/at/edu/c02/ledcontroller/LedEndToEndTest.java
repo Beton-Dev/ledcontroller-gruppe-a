@@ -11,7 +11,7 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeTrue;
 
 /**
- * Calls the real LED server. Only runs with `mvn test -De2e=true` and LED_GROUP_KEY set (environment variable or .env file).
+ * Calls the real LED server. Only runs with `mvn test -De2e=true` and secret.txt present.
  */
 public class LedEndToEndTest {
     private static final int OWN_LED_ID = 1;
@@ -32,7 +32,7 @@ public class LedEndToEndTest {
     @Test
     public void turnOffAllLedsTurnsOffEveryLedOfOwnGroup() throws IOException {
         assumeTrue(Boolean.getBoolean("e2e"));
-        assumeTrue(System.getenv("LED_GROUP_KEY") != null);
+        assumeTrue(GroupKey.isAvailable());
         ApiService apiService = new ApiServiceImpl();
         LedController ledController = new LedControllerImpl(apiService);
         apiService.setLight(OWN_LED_ID, "#0f0", true);
@@ -49,7 +49,7 @@ public class LedEndToEndTest {
     @Test
     public void spinningLedLightsEveryLedOfOwnGroupAndTurnsAllOffAtTheEnd() throws IOException, InterruptedException {
         assumeTrue(Boolean.getBoolean("e2e"));
-        assumeTrue(System.getenv("LED_GROUP_KEY") != null);
+        assumeTrue(GroupKey.isAvailable());
         LedController ledController = new LedControllerImpl(new ApiServiceImpl());
         String color = "#0f0";
 
