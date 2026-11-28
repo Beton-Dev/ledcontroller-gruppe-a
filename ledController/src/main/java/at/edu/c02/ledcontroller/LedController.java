@@ -12,4 +12,6 @@ public interface LedController {
     JSONObject getLight(int id) throws IOException;
 
     void turnOffAllLeds() throws IOException;
+
+    void spinningLed(String color, int turns) throws IOException, InterruptedException;
 }

@@ -46,4 +46,22 @@ public class LedEndToEndTest {
             assertFalse("LED " + led.getInt("id") + " is still on", led.getBoolean("on"));
         }
     }
+
+    @Test
+    public void spinningLedLightsEveryLedOfOwnGroupAndTurnsAllOffAtTheEnd() throws IOException, InterruptedException {
+        assumeTrue(Boolean.getBoolean("e2e"));
+        assumeTrue(System.getenv("LED_GROUP_KEY") != null);
+        LedController ledController = new LedControllerImpl(new ApiServiceImpl());
+        String color = "#0f0";
+
+        ledController.spinningLed(color, 1);
+
+        // every group LED was lit in the given color (the color is kept when turning off) and is off now
+        JSONObject[] groupLeds = ledController.getGroupLeds();
+        assertTrue(groupLeds.length > 0);
+        for (JSONObject led : groupLeds) {
+            assertEquals("LED " + led.getInt("id") + " was not lit", color, led.getString("color"));
+            assertFalse("LED " + led.getInt("id") + " is still on", led.getBoolean("on"));
+        }
+    }
 }

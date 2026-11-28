@@ -3,16 +3,43 @@ package at.edu.c02.ledcontroller;
 import org.json.JSONObject;
 import org.junit.Test;
 
+import org.mockito.InOrder;
+
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.mockito.Matchers.anyInt;
+import static org.mockito.Matchers.anyString;
+import static org.mockito.Matchers.eq;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 
 public class LedControllerTest {
+
+    /**
+     * LedControllerImpl that does not really wait, but records every pause.
+     */
+    private static class NoWaitLedController extends LedControllerImpl {
+        final List<Long> pauses = new ArrayList<>();
+
+        NoWaitLedController(ApiService apiService) {
+            super(apiService);
+        }
+
+        @Override
+        protected void pause(long millis) {
+            pauses.add(millis);
+        }
+    }
 
     private static final String LIGHTS_RESPONSE = "{\"lights\": ["
             + "{\"id\": 1, \"color\": \"#000\", \"on\": false, \"groupByGroup\": {\"name\": \"A\"}},"
@@ -100,5 +127,54 @@ public class LedControllerTest {
 
         verify(apiService).getLights();
         verifyNoMoreInteractions(apiService);
+    }
+
+    @Test
+    public void spinningLedTurnsOffAllThenSpinsThroughLedsThenTurnsOffAll() throws Exception {
+        ApiService apiService = mock(ApiService.class);
+        when(apiService.getLights()).thenReturn(new JSONObject(LIGHTS_RESPONSE));
+        NoWaitLedController ledController = new NoWaitLedController(apiService);
+
+        ledController.spinningLed("#f00", 1);
+
+        InOrder inOrder = inOrder(apiService);
+        // first all group LEDs are turned off
+        inOrder.verify(apiService).setLight(1, "#000", false);
+        inOrder.verify(apiService).setLight(3, "#fff", false);
+        // then LED by LED: on in the given color, after 1s off again, next LED on
+        inOrder.verify(apiService).setLight(1, "#f00", true);
+        inOrder.verify(apiService).setLight(1, "#f00", false);
+        inOrder.verify(apiService).setLight(3, "#f00", true);
+        inOrder.verify(apiService).setLight(3, "#f00", false);
+        // at the end all group LEDs are turned off
+        inOrder.verify(apiService).setLight(1, "#000", false);
+        inOrder.verify(apiService).setLight(3, "#fff", false);
+        assertEquals(Arrays.asList(1000L, 1000L), ledController.pauses);
+    }
+
+    @Test
+    public void spinningLedRunsGivenNumberOfTurns() throws Exception {
+        ApiService apiService = mock(ApiService.class);
+        when(apiService.getLights()).thenReturn(new JSONObject(LIGHTS_RESPONSE));
+        NoWaitLedController ledController = new NoWaitLedController(apiService);
+
+        ledController.spinningLed("#f00", 3);
+
+        verify(apiService, times(3)).setLight(1, "#f00", true);
+        verify(apiService, times(3)).setLight(3, "#f00", true);
+        verify(apiService, never()).setLight(eq(2), anyString(), eq(true));
+        assertEquals(6, ledController.pauses.size());
+    }
+
+    @Test
+    public void spinningLedWithZeroTurnsOnlyTurnsOffAllLeds() throws Exception {
+        ApiService apiService = mock(ApiService.class);
+        when(apiService.getLights()).thenReturn(new JSONObject(LIGHTS_RESPONSE));
+        NoWaitLedController ledController = new NoWaitLedController(apiService);
+
+        ledController.spinningLed("#f00", 0);
+
+        verify(apiService, never()).setLight(anyInt(), anyString(), eq(true));
+        assertEquals(0, ledController.pauses.size());
     }
 }

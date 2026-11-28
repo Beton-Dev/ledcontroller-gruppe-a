@@ -12,6 +12,7 @@ import java.util.List;
  */
 public class LedControllerImpl implements LedController {
     private static final String GROUP_NAME = "A";
+    private static final long SPIN_DELAY_MS = 1000;
 
     private final ApiService apiService;
 
@@ -66,5 +67,33 @@ public class LedControllerImpl implements LedController {
         for (JSONObject led : getGroupLeds()) {
             apiService.setLight(led.getInt("id"), led.getString("color"), false);
         }
+    }
+
+    /**
+     * Running light: turns off all group LEDs, then turns on one LED after another in the given color
+     * (each for 1 second) for the given number of turns, and finally turns off all group LEDs again.
+     */
+    @Override
+    public void spinningLed(String color, int turns) throws IOException, InterruptedException
+    {
+        turnOffAllLeds();
+        JSONObject[] groupLeds = getGroupLeds();
+        for (int turn = 0; turn < turns; turn++) {
+            for (JSONObject led : groupLeds) {
+                int id = led.getInt("id");
+                apiService.setLight(id, color, true);
+                pause(SPIN_DELAY_MS);
+                apiService.setLight(id, color, false);
+            }
+        }
+        turnOffAllLeds();
+    }
+
+    /**
+     * Waits the given time. Overridden in tests so they do not really wait.
+     */
+    protected void pause(long millis) throws InterruptedException
+    {
+        Thread.sleep(millis);
     }
 }
