@@ -126,21 +126,27 @@ Was lief nicht so gut
 - Issue 1 (Uhrzeit) und Issue 2 (Löschen) können parallel umgesetzt werden, Issue 3 hängt von 1 und 2 ab
 ### Implementation
 #### Tasks Story 4.1
-- [ ] .
-- [ ] .
-- [ ] PR erstellen, Review durch anderes Paar
+- [x] LedController um showTime(LocalDateTime) erweitert
+- [x] Uhrzeit als Parameter für deterministische Tests, LedControllerClockTest 6 Tests
+- [x] PR erstellen, Review durch anderes Paar
 #### Tasks Story 4.2
-- [ ] .
-- [ ] .
-- [ ] PR erstellen, Review durch anderes Paar
+- [x] ApiService um deleteLight(id) erweitern, DELETE-Aufruf über die gemeinsame request()-Methode
+- [x] Group-Key bei jedem Schreibzugriff (PUT und DELETE) mitsenden, leere Antworten (204) abfangen
+- [x] PR erstellen, Review durch anderes Paar
 #### Tasks Story 4.3
-- [ ] .
-- [ ] .
-- [ ] PR erstellen, Review durch anderes Paar
+- [x] Main um clock erweitern, zeigt die aktuelle Uhrzeit auf den Gruppen-LEDs und aktualisiert sie alle 5 Sekunden (Enter beendet)
+- [x] Main um delete erweitern, fragt die LED-ID ab und löscht die LED über deleteLed(id)
+- [x] PR erstellen, Review durch anderes Paar
 ### Dailys
 #### 1. Daily
-
+- 4.1 - (Sebastian & Marco): Uhrzeit als Parameter, Tests mit gemocktem ApiService (test-first) für Positionen, Rundung und Farbmischung, danach Implementierung
+- 4.2 - (Dominik, Martin & Paul): DELETE-API-Call im ApiService, Endpoint und Antwort des DELETE-Calls klären 
+- 4.3 - (Dominik, Martin & Paul): wartet auf 4.1 und 4.2, Blocker: clock braucht 4.1
+- Abhängigkeiten: 4.1 und 4.2 laufen parallel, 4.3 erst nach Merge beider Stories
 #### 2. Daily
-
+- 4.1 (Sebastian & Marco): showTime test-first fertig, live getestet, 401 durch Key-Erneuerung behoben, heute PR, keine Blocker
+- 4.2 (Dominik, Martin & Paul): DELETE-Call test-first fertig, heute PR, keine Blocker
+- 4.3 (Dominik, Martin & Paul): clock- und delete-Command, wartet auf Merge von 4.1 und 4.2
+- Abhängigkeiten: keine
 ### Retro
 
