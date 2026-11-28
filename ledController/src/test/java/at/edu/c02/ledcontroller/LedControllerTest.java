@@ -11,6 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.mockito.Matchers.anyBoolean;
 import static org.mockito.Matchers.anyInt;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Matchers.eq;
@@ -186,6 +187,59 @@ public class LedControllerTest {
         ledController.spinningLed("#f00", 0);
 
         verify(apiService, never()).setLight(anyInt(), anyString(), eq(true));
+        assertEquals(0, ledController.pauses.size());
+    }
+
+    private static final String WHEEL_RESPONSE = "{\"lights\": ["
+            + "{\"id\": 1, \"color\": \"#f00\", \"on\": true, \"groupByGroup\": {\"name\": \"A\"}},"
+            + "{\"id\": 2, \"color\": \"#0f0\", \"on\": true, \"groupByGroup\": {\"name\": \"A\"}},"
+            + "{\"id\": 9, \"color\": \"#00f\", \"on\": true, \"groupByGroup\": {\"name\": \"B\"}},"
+            + "{\"id\": 3, \"color\": \"#ff0\", \"on\": false, \"groupByGroup\": {\"name\": \"A\"}}"
+            + "]}";
+
+    @Test
+    public void spinningWheelMovesEveryLedOnePlaceClockwisePerStep() throws Exception {
+        ApiService apiService = mock(ApiService.class);
+        when(apiService.getLights()).thenReturn(new JSONObject(WHEEL_RESPONSE));
+        NoWaitLedController ledController = new NoWaitLedController(apiService);
+
+        ledController.spinningWheel(2);
+
+        InOrder inOrder = inOrder(apiService);
+        // red-green-yellow -> after 1 step: yellow-red-green
+        inOrder.verify(apiService).setLight(1, "#ff0", false);
+        inOrder.verify(apiService).setLight(2, "#f00", true);
+        inOrder.verify(apiService).setLight(3, "#0f0", true);
+        // -> after 2 steps: green-yellow-red
+        inOrder.verify(apiService).setLight(1, "#0f0", true);
+        inOrder.verify(apiService).setLight(2, "#ff0", false);
+        inOrder.verify(apiService).setLight(3, "#f00", true);
+        verify(apiService, never()).setLight(eq(9), anyString(), anyBoolean());
+        assertEquals(Arrays.asList(1000L, 1000L), ledController.pauses);
+    }
+
+    @Test
+    public void spinningWheelReadsLedsOnlyOnce() throws Exception {
+        ApiService apiService = mock(ApiService.class);
+        when(apiService.getLights()).thenReturn(new JSONObject(WHEEL_RESPONSE));
+        NoWaitLedController ledController = new NoWaitLedController(apiService);
+
+        ledController.spinningWheel(4);
+
+        verify(apiService, times(1)).getLights();
+        verify(apiService, times(12)).setLight(anyInt(), anyString(), anyBoolean());
+        assertEquals(4, ledController.pauses.size());
+    }
+
+    @Test
+    public void spinningWheelWithZeroStepsChangesNothing() throws Exception {
+        ApiService apiService = mock(ApiService.class);
+        when(apiService.getLights()).thenReturn(new JSONObject(WHEEL_RESPONSE));
+        NoWaitLedController ledController = new NoWaitLedController(apiService);
+
+        ledController.spinningWheel(0);
+
+        verify(apiService, never()).setLight(anyInt(), anyString(), anyBoolean());
         assertEquals(0, ledController.pauses.size());
     }
 }
