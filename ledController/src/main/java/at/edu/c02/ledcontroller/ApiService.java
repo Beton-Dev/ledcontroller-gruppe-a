@@ -10,4 +10,6 @@ public interface ApiService {
     JSONObject getLight(int id) throws IOException;
 
     JSONObject setLight(int id, String color, boolean state) throws IOException;
+
+    JSONObject deleteLight(int id) throws IOException;
 }

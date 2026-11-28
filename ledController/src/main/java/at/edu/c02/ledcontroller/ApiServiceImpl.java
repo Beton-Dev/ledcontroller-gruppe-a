@@ -46,6 +46,12 @@ public class ApiServiceImpl implements ApiService {
         return request("PUT", "setLight", body);
     }
 
+    @Override
+    public JSONObject deleteLight(int id) throws IOException
+    {
+        return request("DELETE", "lights/" + id, null);
+    }
+
     private JSONObject request(String method, String endpoint, JSONObject body) throws IOException
     {
         // Connect to the server
@@ -53,9 +59,11 @@ public class ApiServiceImpl implements ApiService {
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         // and send the request with the given method
         connection.setRequestMethod(method);
-        if (body != null) {
-            // Write access: authenticate with the group key
+        if (!"GET".equals(method)) {
+            // Write access (PUT, DELETE): authenticate with the group key
             connection.setRequestProperty("X-LED-Group-Key", GroupKey.read());
+        }
+        if (body != null) {
             // Send the request body as JSON
             connection.setRequestProperty("Content-Type", "application/json");
             connection.setDoOutput(true);
@@ -65,7 +73,7 @@ public class ApiServiceImpl implements ApiService {
         }
         // Read the response code
         int responseCode = connection.getResponseCode();
-        if(responseCode != HttpURLConnection.HTTP_OK) {
+        if(responseCode < 200 || responseCode >= 300) {
             // Something went wrong with the request
             throw new IOException("Error: " + endpoint + " request failed with response code " + responseCode);
         }
@@ -82,7 +90,9 @@ public class ApiServiceImpl implements ApiService {
             }
 
             // Convert response into a json object
-            return new JSONObject(sb.toString());
+            // A response without body (e.g. 204 No Content) becomes an empty json object
+            String text = sb.toString().trim();
+            return text.isEmpty() ? new JSONObject() : new JSONObject(text);
         }
     }
 }
