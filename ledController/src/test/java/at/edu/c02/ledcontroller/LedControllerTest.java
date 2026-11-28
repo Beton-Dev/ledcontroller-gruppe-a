@@ -59,4 +59,20 @@ public class LedControllerTest {
 
         assertEquals(0, groupLeds.length);
     }
+
+    @Test
+    public void getLightReturnsLedWithGivenId() throws IOException {
+        ApiService apiService = mock(ApiService.class);
+        when(apiService.getLight(3)).thenReturn(new JSONObject(
+                "{\"lights\": [{\"id\": 3, \"color\": \"#fff\", \"on\": true, \"groupByGroup\": {\"name\": \"A\"}}]}"));
+        LedController ledController = new LedControllerImpl(apiService);
+
+        JSONObject light = ledController.getLight(3);
+
+        verify(apiService).getLight(3);
+        verifyNoMoreInteractions(apiService);
+        assertEquals(3, light.getInt("id"));
+        assertEquals("#fff", light.getString("color"));
+        assertEquals(true, light.getBoolean("on"));
+    }
 }
