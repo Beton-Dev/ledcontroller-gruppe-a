@@ -242,4 +242,15 @@ public class LedControllerTest {
         verify(apiService, never()).setLight(anyInt(), anyString(), anyBoolean());
         assertEquals(0, ledController.pauses.size());
     }
+
+    @Test
+    public void deleteLedCallsDeleteLight() throws IOException {
+        ApiService apiService = mock(ApiService.class);
+        LedController ledController = new LedControllerImpl(apiService);
+
+        ledController.deleteLed(4);
+
+        verify(apiService).deleteLight(4);
+        verifyNoMoreInteractions(apiService);
+    }
 }

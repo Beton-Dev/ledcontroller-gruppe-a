@@ -147,6 +147,12 @@ public class LedControllerImpl implements LedController {
         return (int) Math.round((double) value * count / max) % count;
     }
 
+    @Override
+    public void deleteLed(int id) throws IOException
+    {
+        apiService.deleteLight(id);
+    }
+
     /**
      * Waits the given time. Overridden in tests so they do not really wait.
      */

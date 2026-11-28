@@ -21,4 +21,6 @@ public interface LedController {
     void spinningWheel(int steps) throws IOException, InterruptedException;
 
     void showTime(LocalDateTime time) throws IOException;
+
+    void deleteLed(int id) throws IOException;
 }

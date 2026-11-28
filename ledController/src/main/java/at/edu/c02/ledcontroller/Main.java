@@ -6,8 +6,15 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
+import java.time.LocalDateTime;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Supplier;
 
 public class Main {
+    private static final long CLOCK_INTERVAL_SECONDS = 5;
+
     /**
      * This is the main program entry point. TODO: add new commands when implementing additional features.
      */
@@ -25,6 +32,8 @@ public class Main {
             System.out.println("Enter 'setled' to set a LED to a color and turn it on");
             System.out.println("Enter 'spinningled' to start a running light on the group LEDs");
             System.out.println("Enter 'spinningwheel' to spin the colors of the group LEDs");
+            System.out.println("Enter 'clock' to show the current time on the group LEDs");
+            System.out.println("Enter 'delete' to delete a LED");
             System.out.println("Enter 'exit' to exit the program");
             input = reader.readLine();
             if(input.equalsIgnoreCase("demo"))
@@ -84,6 +93,14 @@ public class Main {
             {
                 spinningWheelCommand(reader, ledController, System.out);
             }
+            else if(input.equalsIgnoreCase("clock"))
+            {
+                clockCommand(reader, ledController, System.out, LocalDateTime::now);
+            }
+            else if(input.equalsIgnoreCase("delete"))
+            {
+                deleteCommand(reader, ledController, System.out);
+            }
         }
     }
 
@@ -108,6 +125,60 @@ public class Main {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             out.println("Spinning wheel was interrupted.");
+        }
+    }
+
+    /**
+     * Handles the `clock` command: shows the current time on the group LEDs right away and then every 5 seconds,
+     * until Enter is pressed.
+     */
+    static void clockCommand(BufferedReader reader, LedController ledController, PrintStream out,
+                             Supplier<LocalDateTime> now) throws IOException
+    {
+        out.println("Showing the time on the LEDs, updated every 5 seconds. Press Enter to stop.");
+        if (!showTime(ledController, out, now)) {
+            return;
+        }
+        ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+        try {
+            scheduler.scheduleAtFixedRate(() -> showTime(ledController, out, now),
+                    CLOCK_INTERVAL_SECONDS, CLOCK_INTERVAL_SECONDS, TimeUnit.SECONDS);
+            reader.readLine();
+        } finally {
+            scheduler.shutdownNow();
+        }
+        out.println("Clock stopped.");
+    }
+
+    private static boolean showTime(LedController ledController, PrintStream out, Supplier<LocalDateTime> now)
+    {
+        try {
+            ledController.showTime(now.get());
+            return true;
+        } catch (IOException e) {
+            out.println(e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Handles the `delete` command: asks for the LED ID and deletes that LED.
+     */
+    static void deleteCommand(BufferedReader reader, LedController ledController, PrintStream out) throws IOException
+    {
+        out.println("Please specify LED ID:");
+        int id;
+        try {
+            id = Integer.parseInt(reader.readLine().trim());
+        } catch (NumberFormatException e) {
+            out.println("Invalid LED ID, please enter a number.");
+            return;
+        }
+        try {
+            ledController.deleteLed(id);
+            out.println("LED " + id + " deleted.");
+        } catch (IOException e) {
+            out.println(e.getMessage());
         }
     }
 
