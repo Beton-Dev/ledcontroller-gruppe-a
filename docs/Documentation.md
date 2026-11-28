@@ -110,3 +110,13 @@ Was lief nicht so gut
 - 3.3: auf main inkl. 3.2, Tests rot (Abfrage, Ausgabe, ungültige Eingabe, Serverfehler). Heute: implementieren, live testen, PR
 - Abhängigkeiten: keine mehr
 ### Retro
+Was lief gut
+- Test-First weiter konsequent, erstmals Tests für Main (Logik in spinningWheelCommand(), gemockter LedController)
+- Unit-Tests ohne echte API-Calls, Key in secret.txt und nie in der Git-History
+- Signatur spinningWheel(int steps) klar definiert, Ausgaben laut Angabe live am Beamer geprüft
+- Lichtershows (Flagge, Ping-Pong, Knight Rider) zeigten stabile Grundfunktionen
+
+Was lief nicht so gut
+- 3.3 bis zum Merge von 3.2 blockiert, Status von 3.2 fälschlich als gemergt gemeldet
+- .env aus der .gitignore entfernt, lokaler Key wäre mit git add . im öffentlichen Fork gelandet
+- Ältere Main-Commands (1.3, 2.4, 2.5) weiterhin ohne Tests, Docs hinkten hinterher
