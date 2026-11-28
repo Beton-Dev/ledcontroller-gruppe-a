@@ -59,25 +59,38 @@ Story 1.3 - (Dominik, Martin & Paul)
 
 Abhängigkeiten
 - keine
-### Review
+### Retro
+Was lief gut
+- Test-First umgesetzt: erst Test (rot), dann Implementierung (grün)
+- Tests mit gemocktem ApiService, keine echten API-Calls
+- Stories betrafen getrennte Dateien, kaum Merge-Konflikte
+- Merge-Reihenfolge (1.1 und 1.2 vor 1.3) hat funktioniert, 1.3 war schnell nicht mehr blockiert
+- Reviews durch das jeweils andere Paar haben gut geklappt
+- Gemeinsamer Code in sendGetRequest(), keine Duplikation
 
+Was lief nicht so gut
+- Zuständigkeiten unklar: Ein Paar hat zuerst an der falschen Story gearbeitet, dadurch ging Zeit verloren
+- Endpoint für eine einzelne LED stand nicht in der Angabe, das zu klären kostete Zeit
+- Der Group-Key stand lange auf "Todo"
+- Lokales Setup uneinheitlich: mvn/Java nicht im PATH, Tests nur über IntelliJ
+- Logik in Main (Ausgabe, Eingabe der ID) ist schwer testbar
+- Sprint-Plan im docs-Ordner kam spät, und anfangs war unklar, wer ihn anlegt
     
 ## 2. Sprint
 ### Planning
-
     
 ### Implementation
 
+### Dailys
   
-### Review
+### Retro
     
 ## 3. Sprint
 ### Planning
-
     
 ### Implementation
-
     
-### Review
+### Retro
 
+### Dailys
   
