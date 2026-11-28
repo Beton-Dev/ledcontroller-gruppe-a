@@ -9,7 +9,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assume.assumeTrue;
 
 /**
- * Calls the real LED server. Only runs with `mvn test -De2e=true` and LED_GROUP_KEY set.
+ * Calls the real LED server. Only runs with `mvn test -De2e=true` and LED_GROUP_KEY set (environment variable or .env file).
  */
 public class LedEndToEndTest {
     private static final int OWN_LED_ID = 1;
@@ -17,7 +17,6 @@ public class LedEndToEndTest {
     @Test
     public void setLightChangesColorAndStateOfOwnLed() throws IOException {
         assumeTrue(Boolean.getBoolean("e2e"));
-        assumeTrue(System.getenv("LED_GROUP_KEY") != null);
         ApiService apiService = new ApiServiceImpl();
 
         apiService.setLight(OWN_LED_ID, "#f00", true);
