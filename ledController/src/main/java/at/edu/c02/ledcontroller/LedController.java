@@ -14,4 +14,6 @@ public interface LedController {
     void setLed(int id, String color) throws IOException;
 
     void turnOffAllLeds() throws IOException;
+
+    void spinningLed(String color, int turns) throws IOException, InterruptedException;
 }
