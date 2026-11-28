@@ -179,10 +179,26 @@ Was lief nicht so gut
 - Verzögerung von 2.3 durch Abnahmegespräch von Sebastian
 ## 3. Sprint
 ### Planning
-    
-### Implementation
-    
-### Retro
+3 Issues erstellt, in den Gruppen abgeschätzt, die Issues zum Milestone 3 verlinkt
 
+Issue 1 (Secrets) zuerst erledigen, betrifft das Auslesen des Group-Keys im ApiServiceImpl
+
+Issue 2 und Issue 1 können parallel umgesetzt werden, Issue 3 hängt von Issue 2 ab
+
+### Implementation
+#### Tasks Story 3.1
+- [ ] .
+- [ ] .
+- [ ] PR erstellen, Review durch anderes Paar
+#### Tasks Story 3.2
+- [ ] . 
+- [ ] .
+- [ ] PR erstellen, Review durch anderes Paar
+#### Tasks Story 3.3
+- [ ] .
+- [ ] .
+- [ ] PR erstellen, Review durch anderes Paar
 ### Dailys
-  
+#### 1. Daily
+
+### Retro
