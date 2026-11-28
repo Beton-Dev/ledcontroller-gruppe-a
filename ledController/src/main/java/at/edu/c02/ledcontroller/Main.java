@@ -5,6 +5,7 @@ import org.json.JSONObject;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.PrintStream;
 
 public class Main {
     /**
@@ -23,6 +24,7 @@ public class Main {
             System.out.println("Enter 'status' to show the status of a single LED");
             System.out.println("Enter 'setled' to set a LED to a color and turn it on");
             System.out.println("Enter 'spinningled' to start a running light on the group LEDs");
+            System.out.println("Enter 'spinningwheel' to spin the colors of the group LEDs");
             System.out.println("Enter 'exit' to exit the program");
             input = reader.readLine();
             if(input.equalsIgnoreCase("demo"))
@@ -78,6 +80,34 @@ public class Main {
                     System.out.println("Spinning LED was interrupted.");
                 }
             }
+            else if(input.equalsIgnoreCase("spinningwheel"))
+            {
+                spinningWheelCommand(reader, ledController, System.out);
+            }
+        }
+    }
+
+    /**
+     * Handles the `spinningwheel` command: asks for the number of steps and starts the spinning wheel effect.
+     */
+    static void spinningWheelCommand(BufferedReader reader, LedController ledController, PrintStream out) throws IOException
+    {
+        out.println("How many steps?");
+        int steps;
+        try {
+            steps = Integer.parseInt(reader.readLine().trim());
+        } catch (NumberFormatException e) {
+            out.println("Invalid number of steps, please enter a number.");
+            return;
+        }
+        out.println("Starting SpinningWheel effect...");
+        try {
+            ledController.spinningWheel(steps);
+        } catch (IOException e) {
+            out.println(e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            out.println("Spinning wheel was interrupted.");
         }
     }
 
