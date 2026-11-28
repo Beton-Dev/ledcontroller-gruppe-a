@@ -187,18 +187,56 @@ Issue 2 und Issue 1 können parallel umgesetzt werden, Issue 3 hängt von Issue 
 
 ### Implementation
 #### Tasks Story 3.1
-- [ ] .
-- [ ] .
-- [ ] PR erstellen, Review durch anderes Paar
+- [x] secret.txt in .gitignore ergänzen und neben der README.md mit dem Gruppenschlüssel in einer Zeile anlegen
+- [x] Schlüssel im Java-Client aus secret.txt lesen (GroupKey) und bei Schreibzugriffen im Header X-LED-Group-Key senden
+- [x] PR erstellen, Review durch anderes Paar
 #### Tasks Story 3.2
-- [ ] . 
-- [ ] .
-- [ ] PR erstellen, Review durch anderes Paar
+- [x] LedController um spinningWheel(steps) erweitern, alle Gruppen-LEDs rücken jede Sekunde um einen Platz im Uhrzeigersinn weiter
+- [x] Tests mit gemocktem ApiService (Beispiel rot-grün-gelb, fremde Gruppe unberührt)
+- [x] PR erstellen, Review durch anderes Paar
 #### Tasks Story 3.3
-- [ ] .
-- [ ] .
-- [ ] PR erstellen, Review durch anderes Paar
+- [x] Main um spinningwheel erweitert, Command-Logik in spinningWheelCommand() ausgelagert, ungültige Eingaben und Serverfehler werden ausgegeben und beenden das Programm nicht
+- [x] MainTest: 4 Tests mit gemocktem LedController (keine echten API-Calls) um spinningwheel zu testen
+- [x] PR erstellen, Review durch anderes Paar
 ### Dailys
 #### 1. Daily
-
+Story 3.1 - (Dominik, Martin & Paul)
+- Erledigt: geprüft, secret.txt steht noch nicht in der .gitignore
+- Heute: secret.txt in .gitignore eintragen und zuerst mergen, danach Key im ApiServiceImpl aus secret.txt lesen (test-first)
+- Offen: git history prüfen, ob der Key schon einmal eingecheckt wurde
+- Blocker: keine
+ 
+Story 3.2 - (Dominik, Martin & Paul)
+- Erledigt: -
+- Heute: Branch anlegen, Test mit gemocktem ApiService (rot), Signatur spinningWheel(steps) mit Paar 3.3 abstimmen und pushen
+- Blocker: keine
+ 
+Story 3.3 - (Sebastian & Marco)
+- Erledigt: Main und den spinningled-Command aus 2.4 als Vorlage analysiert
+- Heute: warten auf 3.2, danach spinningwheel-Command test-first umsetzen
+- Blocker: spinningWheel() aus 3.2 existiert noch nicht
+ 
+Abhängigkeiten
+- 3.3 braucht spinningWheel() aus 3.2, deshalb 3.2 zuerst pushen bzw. mergen
+- secret.txt muss in der .gitignore stehen, bevor jemand die Datei anlegt (Fork ist öffentlich)
+#### 2. Daily
+Story 3.1 - (Dominik, Martin & Paul)
+- Erledigt: secret.txt in .gitignore, Key wird aus secret.txt gelesen (GroupKey), reviewt und gemergt
+- Offen: .env steht nicht mehr in der .gitignore, lokale .env-Dateien mit Key löschen
+- Blocker: keine
+ 
+Story 3.2 - (Dominik, Martin & Paul)
+- Erledigt: spinningWheel(steps) mit gemocktem ApiService (test-first), reviewt und gemergt
+- Blocker: keine
+ 
+Story 3.3 - (Sebastian & Marco)
+- Erledigt:
+	- Branch auf aktuellem main (inkl. 3.2) angelegt, Main und spinningled-Command aus 2.4 als Vorlage analysiert
+	- Tests mit gemocktem LedController geschrieben (rot): Abfrage der Schritte, Ausgabe laut Angabe, ungültige Eingabe, Serverfehler
+- Heute: spinningwheel-Command in Main implementieren, Logik in eigene Methode auslagern, damit sie testbar ist
+- Danach: live am Beamer testen, PR öffnen
+- Blocker: keine
+ 
+Abhängigkeiten
+- keine mehr, 3.2 ist gemergt
 ### Retro
