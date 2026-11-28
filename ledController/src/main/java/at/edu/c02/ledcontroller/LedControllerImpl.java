@@ -50,4 +50,10 @@ public class LedControllerImpl implements LedController {
         }
         return groupLeds.toArray(new JSONObject[0]);
     }
+
+    @Override
+    public JSONObject getLight(int id) throws IOException
+    {
+        return apiService.getLight(id).getJSONArray("lights").getJSONObject(0);
+    }
 }

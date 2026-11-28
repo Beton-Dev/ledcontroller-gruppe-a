@@ -1,5 +1,7 @@
 package at.edu.c02.ledcontroller;
 
+import org.json.JSONObject;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -17,12 +19,37 @@ public class Main {
         {
             System.out.println("=== LED Controller ===");
             System.out.println("Enter 'demo' to send a demo request");
+            System.out.println("Enter 'groupstatus' to show the status of all group LEDs");
+            System.out.println("Enter 'status' to show the status of a single LED");
             System.out.println("Enter 'exit' to exit the program");
             input = reader.readLine();
             if(input.equalsIgnoreCase("demo"))
             {
                 ledController.demo();
             }
+            else if(input.equalsIgnoreCase("groupstatus"))
+            {
+                for (JSONObject light : ledController.getGroupLeds()) {
+                    printStatus(light);
+                }
+            }
+            else if(input.equalsIgnoreCase("status"))
+            {
+                System.out.println("Please specify LED ID:");
+                try {
+                    printStatus(ledController.getLight(Integer.parseInt(reader.readLine().trim())));
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid LED ID, please enter a number.");
+                } catch (IOException e) {
+                    System.out.println(e.getMessage());
+                }
+            }
         }
+    }
+
+    private static void printStatus(JSONObject light)
+    {
+        String state = light.getBoolean("on") ? "on" : "off";
+        System.out.println("LED " + light.getInt("id") + " is currently " + state + ". Color: " + light.getString("color"));
     }
 }

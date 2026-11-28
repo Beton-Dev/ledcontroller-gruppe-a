@@ -8,4 +8,6 @@ public interface LedController {
     void demo() throws IOException;
 
     JSONObject[] getGroupLeds() throws IOException;
+
+    JSONObject getLight(int id) throws IOException;
 }
