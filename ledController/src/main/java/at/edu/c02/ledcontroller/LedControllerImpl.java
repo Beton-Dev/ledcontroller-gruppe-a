@@ -13,6 +13,7 @@ import java.util.List;
 public class LedControllerImpl implements LedController {
     private static final String GROUP_NAME = "A";
     private static final long SPIN_DELAY_MS = 1000;
+    private static final long WHEEL_DELAY_MS = 1000;
 
     private final ApiService apiService;
 
@@ -93,6 +94,25 @@ public class LedControllerImpl implements LedController {
             }
         }
         turnOffAllLeds();
+    }
+
+    /**
+     * Spinning wheel: every second all group LEDs move one place clockwise
+     * (red-green-yellow becomes yellow-red-green), for the given number of steps.
+     */
+    @Override
+    public void spinningWheel(int steps) throws IOException, InterruptedException
+    {
+        JSONObject[] groupLeds = getGroupLeds();
+        int count = groupLeds.length;
+        for (int step = 1; step <= steps; step++) {
+            pause(WHEEL_DELAY_MS);
+            for (int i = 0; i < count; i++) {
+                // LED i shows what the LED before it showed at the start, shifted by the number of steps
+                JSONObject source = groupLeds[Math.floorMod(i - step, count)];
+                apiService.setLight(groupLeds[i].getInt("id"), source.getString("color"), source.getBoolean("on"));
+            }
+        }
     }
 
     /**
