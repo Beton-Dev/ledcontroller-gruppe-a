@@ -15,10 +15,50 @@
 - [x] `getGroupLeds()` in LedController/LedControllerImpl
 - [x] PR erstellen, Review durch anderes Paar
  #### Tasks Story 1.3
-- [ ] ...
-- [ ] ...
-- [ ] PR erstellen, Review durch anderes Paar
-    
+- [x] Main um groupstatus erweitern, zeigt den Status aller Gruppen-LEDs über getGroupLeds()
+- [x] Main um status erweitern, fragt die LED-ID ab und zeigt den Status dieser LED über getLight(id)
+- [x] PR erstellen, Review durch anderes Paar
+
+### Dailys
+#### 1. Daily
+
+Story 1.1 - (Dominik, Martin & Paul)
+- Erledigt: Test für getLight(id) mit Fake-Connection, rot
+- Heute: getLight(id) implementieren, gemeinsamen Code in sendGetRequest() auslagern
+- Blocker: Endpoint für einzelne LED unklar
+
+Story 1.2 - (Sebastian & Marco)
+- Erledigt: Test mit gemocktem ApiService (rot), dann getGroupLeds() implementiert, 3/3 grün
+- Heute: Commit, Push, PR öffnen
+- Blocker: keine
+- Offen: Annahmen bestätigen (Gruppe "A", Rückgabe JSONObject)
+
+Abhängigkeiten
+- 1.1 und 1.2 betreffen verschiedene Dateien, kaum Konfliktgefahr
+- 1.3 braucht getLight(id), deshalb 1.1 zuerst mergen
+#### 2. Daily
+
+Story 1.1 - (Dominik, Martin & Paul)
+- Erledigt: getLight(id) und Refactoring, reviewt und gemergt
+- Blocker: keine
+
+Story 1.2 – (Sebastian & Marco)
+- Erledigt: getGroupLeds() mit Mock-Tests, reviewt und gemergt
+- Heute: 1.3 beim Testen unterstützen, Sprint-Plan aktualisieren
+- Blocker: keine
+
+Story 1.3 - (Dominik, Martin & Paul)
+- Erledigt:
+  - Auf den aktuellen main rebased, getLight(id) und getGroupLeds() sind jetzt verfügbar
+  - groupstatus in Main nutzt getGroupLeds()
+  - status in Main fragt die ID ab und nutzt getLight(id)
+  - Ausgabe: LED 13 is currently on. Color: #fff.
+- Heute: Tests für die Ausgabe-Formatierung mit gemocktem ApiService, danach PR öffnen
+- Blocker: keine
+- Offen: Verhalten bei ungültiger oder nicht-numerischer ID
+
+Abhängigkeiten
+- keine
 ### Review
 
     
