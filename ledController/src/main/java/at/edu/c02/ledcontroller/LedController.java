@@ -3,6 +3,7 @@ package at.edu.c02.ledcontroller;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 
 public interface LedController {
     void demo() throws IOException;
@@ -18,4 +19,6 @@ public interface LedController {
     void spinningLed(String color, int turns) throws IOException, InterruptedException;
 
     void spinningWheel(int steps) throws IOException, InterruptedException;
+
+    void showTime(LocalDateTime time) throws IOException;
 }

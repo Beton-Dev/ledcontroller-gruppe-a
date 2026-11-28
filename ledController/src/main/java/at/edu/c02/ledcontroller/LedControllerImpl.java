@@ -4,6 +4,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -113,6 +114,37 @@ public class LedControllerImpl implements LedController {
                 apiService.setLight(groupLeds[i].getInt("id"), source.getString("color"), source.getBoolean("on"));
             }
         }
+    }
+
+    /**
+     * Shows the given time on the group LEDs like a clock face: the first group LED is 12 o'clock, then clockwise.
+     * red = hours (12-hour clock), green = minutes, blue = seconds, each rounded to the nearest LED.
+     * If several hands point to the same LED, their colors are mixed. All other group LEDs are turned off.
+     */
+    @Override
+    public void showTime(LocalDateTime time) throws IOException
+    {
+        JSONObject[] groupLeds = getGroupLeds();
+        int count = groupLeds.length;
+        int hourLed = nearestLed(time.getHour() % 12, 12, count);
+        int minuteLed = nearestLed(time.getMinute(), 60, count);
+        int secondLed = nearestLed(time.getSecond(), 60, count);
+
+        for (int i = 0; i < count; i++) {
+            char red = i == hourLed ? 'f' : '0';
+            char green = i == minuteLed ? 'f' : '0';
+            char blue = i == secondLed ? 'f' : '0';
+            String color = "#" + red + green + blue;
+            apiService.setLight(groupLeds[i].getInt("id"), color, !color.equals("#000"));
+        }
+    }
+
+    /**
+     * Position of a clock hand (value out of max) on the given number of LEDs, rounded to the nearest LED.
+     */
+    private static int nearestLed(int value, int max, int count)
+    {
+        return (int) Math.round((double) value * count / max) % count;
     }
 
     /**
