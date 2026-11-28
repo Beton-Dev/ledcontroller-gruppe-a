@@ -9,11 +9,11 @@
  #### Tasks Story 1.1
 - [x] `getLight(int id)` in ApiService
 - [x] ApiService refactored um beides auf einem endpoint legeen 
-- [ ] PR erstellen, Review durch anderes Paar
+- [x] PR erstellen, Review durch anderes Paar
  #### Tasks Story 1.2
 - [x] Test mit gemocktem ApiService (test-first)
 - [x] `getGroupLeds()` in LedController/LedControllerImpl
-- [ ] PR erstellen, Review durch anderes Paar
+- [x] PR erstellen, Review durch anderes Paar
  #### Tasks Story 1.3
 - [ ] ...
 - [ ] ...
